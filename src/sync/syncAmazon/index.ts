@@ -26,6 +26,8 @@ export default class SyncAmazon {
 
     if (!success) {
       syncCancellation.reset();
+      // Without this the sync modal stays on "Connecting to amazon.com…" with nothing to cancel
+      ee.emit('syncSessionFailure', 'Amazon sign-in was not completed');
       return;
     }
 
@@ -72,6 +74,7 @@ export default class SyncAmazon {
     const success = await this.login();
 
     if (!success) {
+      ee.emit('resyncFailure', file, 'Amazon sign-in was not completed');
       return;
     }
 
